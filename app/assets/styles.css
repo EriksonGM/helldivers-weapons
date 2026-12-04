@@ -13,6 +13,91 @@ dialog{width:min(720px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px 
   font-variant-numeric: tabular-nums;
 }
 
+.hero h1 span {
+  display: block;
+  margin-top: 10px;
+  font-size: .52em;
+  letter-spacing: -.04em;
+  line-height: 1;
+}
+
+.catalog-index-link {
+  margin: 0 0 14px;
+  font-size: .875rem;
+}
+
+.catalog-page {
+  padding-block: 24px 44px;
+}
+
+.catalog-page h1 {
+  margin: 10px 0;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  letter-spacing: -.04em;
+}
+
+.catalog-page > p, .breadcrumbs {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-bottom: 18px;
+  font-size: .875rem;
+}
+
+.weapon-directory {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 16px;
+  align-items: start;
+  margin-top: 22px;
+}
+
+.weapon-directory section, .profile {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.weapon-directory section {
+  padding: 14px;
+}
+
+.weapon-directory h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.weapon-directory small {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.weapon-directory ul {
+  margin-bottom: 0;
+  padding-inline-start: 18px;
+  line-height: 1.55;
+}
+
+.profile {
+  max-width: 760px;
+}
+
+.dialog-inner .profile-permalink {
+  margin-top: 6px;
+  font-size: .875rem;
+}
+
+.dialog-inner .mod-group-title {
+  margin: 0 0 5px;
+  color: var(--accent);
+  font: 600 .87rem var(--mono);
+}
+
 .table-scroll {
   --weapon-thumbnail-width: 88px;
   --weapon-thumbnail-gap: 8px;

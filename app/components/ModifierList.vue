@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { price, type Modifier } from '~/data/arsenal'
 
-defineProps<{ label: string; entries: Modifier[] }>()
+defineProps<{ label: string; entries: Modifier[]; heading?: 'h3' | 'h4' }>()
 
 function requirements(mod: Modifier) {
   return [
@@ -13,7 +13,7 @@ function requirements(mod: Modifier) {
 
 <template>
   <section class="mod-group">
-    <h4>{{ label }}</h4>
+    <component :is="heading ?? 'h4'" class="mod-group-title">{{ label }}</component>
     <ul>
       <li v-for="mod in entries" :key="mod.name">
         <a v-if="mod.url" :href="mod.url" target="_blank" rel="noopener noreferrer">{{ mod.name }}</a>

@@ -5,6 +5,7 @@ defineProps<{
   weapon: Pick<Weapon, 'id'>
   thumbnail?: boolean
   loading?: 'lazy' | 'eager'
+  alt?: string
 }>()
 
 const baseURL = useRuntimeConfig().app.baseURL
@@ -17,7 +18,7 @@ const baseURL = useRuntimeConfig().app.baseURL
     :src="`${baseURL}armas/${weapon.id}.webp`"
     width="512"
     height="288"
-    alt=""
+    :alt="alt ?? ''"
     :loading="loading ?? 'lazy'"
     decoding="async"
   >
