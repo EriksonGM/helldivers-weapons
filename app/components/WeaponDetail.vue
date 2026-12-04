@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { ammoLabel, categories, damageLabel, number, price, rateLabel, type Modifier, type Weapon } from '~/data/arsenal'
 
-const props = defineProps<{ weapon: Weapon | null; patterns: Modifier[] }>()
+const props = defineProps<{ weapon: Weapon | null; patterns: Modifier[]; compared: boolean; comparisonFull: boolean }>()
+const emit = defineEmits<{ close: []; toggleComparison: [weapon: Weapon] }>()
 const detail = ref<HTMLDialogElement>()
 const groupLabels: Record<string, string> = {
   Optics: 'Miras', Magazine: 'Cargadores', Muzzle: 'Boca del cañón',
@@ -36,7 +37,7 @@ watch(() => props.weapon, (weapon) => {
 </script>
 
 <template>
-  <dialog ref="detail" aria-labelledby="weapon-title" @click.self="detail?.close()" @close="$emit('close')">
+  <dialog ref="detail" aria-labelledby="weapon-title" @click.self="detail?.close()" @close="emit('close')">
     <div v-if="weapon" class="dialog-inner" :key="weapon.id">
       <div class="dialog-top">
         <p class="library-label">{{ categories[weapon.category] }} / {{ weapon.subtype }}</p>
@@ -44,6 +45,7 @@ watch(() => props.weapon, (weapon) => {
       </div>
       <h2 id="weapon-title">{{ weapon.name }}</h2>
       <p>{{ [weapon.source, weapon.sourceDetail, weapon.cost ? price(weapon.cost) : ''].filter(Boolean).join(' · ') }}</p>
+      <WeaponCompareMenu :name="weapon.name" :selected="compared" :limit-reached="comparisonFull" @toggle="emit('toggleComparison', weapon)" />
       <WeaponImage :weapon="weapon" loading="eager" />
       <dl class="specs">
         <div v-for="[label, value] in stats" :key="label">

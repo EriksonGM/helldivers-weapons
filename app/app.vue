@@ -16,6 +16,11 @@ const page = ref(1)
 const pageSize = 15
 const view = ref<'table' | 'cards'>('table')
 const selected = shallowRef<Weapon | null>(null)
+const comparisonLimit = 3
+const comparison = shallowRef<Weapon[]>([])
+const comparisonFull = computed(() => comparison.value.length >= comparisonLimit)
+const comparisonOpen = ref(false)
+const compareTrigger = ref<HTMLButtonElement>()
 const results = ref<HTMLElement>()
 const sources = ref<HTMLDetailsElement>()
 const tabs = [{ id: '', label: 'Todas', count: weapons.length },
@@ -56,6 +61,27 @@ function sortBy(key: SortKey) {
 function go(delta: number) {
   page.value += delta
   results.value?.scrollIntoView({ block: 'start' })
+}
+
+function isCompared(id: string) {
+  return comparison.value.some(weapon => weapon.id === id)
+}
+
+function removeFromComparison(id: string) {
+  comparison.value = comparison.value.filter(weapon => weapon.id !== id)
+}
+
+function toggleComparison(weapon: Weapon) {
+  if (isCompared(weapon.id)) {
+    removeFromComparison(weapon.id)
+  } else if (!comparisonFull.value) {
+    comparison.value = [...comparison.value, weapon]
+  }
+}
+
+function clearComparison() {
+  comparison.value = []
+  compareTrigger.value?.focus()
 }
 </script>
 
@@ -111,8 +137,27 @@ function go(delta: number) {
           <button type="button" @click="sortBy(sort)">{{ direction === 1 ? 'Ascendente' : 'Descendente' }}</button>
         </div>
       </div>
+      <div class="compare-bar">
+        <p role="status">
+          <strong>{{ comparison.length }} de {{ comparisonLimit }} armas seleccionadas</strong>
+          <span v-if="comparison.length < 2" class="sub">Elige al menos dos desde el menú «Comparar».</span>
+        </p>
+        <div class="compare-bar-actions">
+          <button v-if="comparison.length" class="compare-button" type="button" @click="clearComparison">Limpiar selección</button>
+          <button
+            ref="compareTrigger"
+            class="compare-button compare-primary"
+            type="button"
+            aria-haspopup="dialog"
+            :aria-disabled="comparison.length < 2"
+            @click="comparison.length >= 2 && (comparisonOpen = true)"
+          >
+            Ver comparación
+          </button>
+        </div>
+      </div>
       <p v-if="view === 'table'" class="mobile-note">Desliza la tabla para ver todas las columnas.</p>
-      <div v-if="view === 'table'" ref="results" class="table-scroll" role="region" aria-label="Comparador de armas" tabindex="0">
+      <div v-if="view === 'table'" ref="results" class="table-scroll" role="region" aria-label="Tabla del catálogo" tabindex="0">
         <table>
           <caption class="sr">Estadísticas base del arsenal. Pulsa un encabezado para ordenar.</caption>
           <thead>
@@ -132,6 +177,7 @@ function go(delta: number) {
                   {{ weapon.name }}
                 </button>
                 <span v-if="weapon.mods.length" class="sub mod-tag">{{ weapon.mods.length }} {{ weapon.mods.length === 1 ? 'accesorio' : 'accesorios' }}</span>
+                <WeaponCompareMenu :name="weapon.name" :selected="isCompared(weapon.id)" :limit-reached="comparisonFull" @toggle="toggleComparison(weapon)" />
               </td>
               <td><span class="badge">{{ categories[weapon.category] }}</span><span class="sub">{{ weapon.subtype }}</span></td>
               <td class="damage" :class="{ blank: weapon.damage == null }">{{ damageLabel(weapon.damage) }}</td>
@@ -170,6 +216,7 @@ function go(delta: number) {
             </div>
           </dl>
           <p class="card-source">{{ weapon.source }}<span v-if="weapon.sourceDetail" class="sub">{{ weapon.sourceDetail }}</span></p>
+          <WeaponCompareMenu :name="weapon.name" :selected="isCompared(weapon.id)" :limit-reached="comparisonFull" @toggle="toggleComparison(weapon)" />
         </li>
       </ul>
       <p v-else class="empty card-empty">No hay armas que coincidan con los filtros.</p>
@@ -195,5 +242,18 @@ function go(delta: number) {
       </ul>
     </details>
   </main>
-  <WeaponDetail :weapon="selected" :patterns="catalog.patterns" @close="selected = null" />
+  <WeaponDetail
+    :weapon="selected"
+    :patterns="catalog.patterns"
+    :compared="selected !== null && isCompared(selected.id)"
+    :comparison-full="comparisonFull"
+    @close="selected = null"
+    @toggle-comparison="toggleComparison"
+  />
+  <WeaponComparison
+    :weapons="comparison"
+    :open="comparisonOpen"
+    @close="comparisonOpen = false"
+    @remove="removeFromComparison"
+  />
 </template>

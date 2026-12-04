@@ -9,6 +9,8 @@ Catálogo comunitario en español de **144 armas de Helldivers 2**: 57 primarias
 - **Búsqueda y filtros:** busca por nombre, subcategoría o información de desbloqueo. La búsqueda ignora mayúsculas y tildes. Filtra por categoría, subcategoría o armas con accesorios registrados. Al cambiar de vista se conservan los filtros, el orden y la página actual. Cada página muestra hasta 15 armas.
 - **Ficha individual:** abre el nombre del arma para ver su imagen, estadísticas, notas, accesorios compatibles con sus efectos y requisitos de desbloqueo, patrones cosméticos cuando estén disponibles y un enlace a la ficha de The Helldivers Wiki.
 
+- **Comparación de armas:** abre el menú «Comparar» junto a cada arma en la tabla, en una tarjeta o en su ficha. Añade dos o tres armas y pulsa «Ver comparación» para ver sus estadísticas e imágenes lado a lado. La selección se conserva al cambiar de vista, página o filtros. Puedes quitar un arma desde su menú o desde la comparación, o usar «Limpiar selección».
+
 ## Puesta en marcha
 
 Se recomienda **Node.js 24.15 o posterior de la rama 24** y **pnpm 11.25.0**. El rango de Node.js declarado en `package.json` también admite `^22.22.3` y `>=26.0.0`.
