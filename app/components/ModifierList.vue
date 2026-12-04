@@ -1,11 +1,12 @@
 <script setup lang="ts">
-import { price, type Modifier } from '~/data/arsenal'
+import type { Modifier } from '~/data/arsenal'
 
 defineProps<{ label: string; entries: Modifier[]; heading?: 'h3' | 'h4' }>()
+const { t, text, number, price } = useCatalogFormat()
 
 function requirements(mod: Modifier) {
   return [
-    mod.level != null ? 'Nivel ' + mod.level : '',
+    mod.level != null ? t('profile.level', { level: number(mod.level) }) : '',
     mod.cost != null ? price({ currency: 'requisition', amount: mod.cost }) : '',
   ].filter(Boolean).join(' · ')
 }
@@ -19,7 +20,7 @@ function requirements(mod: Modifier) {
         <a v-if="mod.url" :href="mod.url" target="_blank" rel="noopener noreferrer">{{ mod.name }}</a>
         <strong v-else>{{ mod.name }}</strong>
         <span>{{ requirements(mod) }}</span>
-        <em v-if="mod.effect">{{ mod.effect }}</em>
+        <em v-if="mod.effect">{{ text(mod.effect) }}</em>
       </li>
     </ul>
   </section>

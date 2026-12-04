@@ -26,6 +26,55 @@ dialog{width:min(720px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px 
   font-size: .875rem;
 }
 
+.header-actions, .localized-navigation {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.localized-navigation {
+  justify-content: space-between;
+}
+
+.language-switcher {
+  position: relative;
+  flex: none;
+  font-size: .875rem;
+}
+
+.language-switcher summary {
+  padding: 6px 9px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.language-switcher ul {
+  position: absolute;
+  inset-inline-end: 0;
+  z-index: 5;
+  min-width: 100%;
+  margin: 4px 0 0;
+  padding: 4px;
+  list-style: none;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+.language-switcher li > * {
+  display: block;
+  padding: 5px 8px;
+}
+
+@media (max-width: 450px) {
+  .header-actions .top-link {
+    display: none;
+  }
+}
+
 .catalog-page {
   padding-block: 24px 44px;
 }

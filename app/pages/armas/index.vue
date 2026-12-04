@@ -1,39 +1,46 @@
 <script setup lang="ts">
-import { siteName, weaponPath } from '#shared/utils/site'
+import { weaponPath } from '#shared/utils/site'
 import catalog from '~/data/catalogo.json'
-import { categories, collator, type Weapon } from '~/data/arsenal'
+import { categories, type Weapon } from '~/data/arsenal'
 
 const weapons = catalog.weapons as Weapon[]
-const groups = Object.entries(categories).map(([id, label]) => ({
-  label,
+const { t, collator, number, categoryLabel } = useCatalogFormat()
+const localePath = useLocalePath()
+const groups = computed(() => categories.map(id => ({
   id,
-  weapons: weapons.filter(weapon => weapon.category === id).sort((a, b) => collator.compare(a.name, b.name)),
-}))
+  weapons: weapons.filter(weapon => weapon.category === id).sort((a, b) => collator.value.compare(a.name, b.name)),
+})))
 
 usePageSeo({
   path: '/armas',
-  title: 'Todas las armas de Helldivers 2 - Arsenal',
-  description: `Índice de las ${weapons.length} armas de Helldivers 2 por categoría. Consulta las estadísticas, los accesorios y el desbloqueo de cada arma.`,
+  title: () => t('seo.indexTitle'),
+  description: () => t('seo.indexDescription', { count: number(weapons.length) }),
   type: 'CollectionPage',
-  breadcrumbs: [{ name: siteName, path: '/' }, { name: 'Todas las armas', path: '/armas' }],
+  breadcrumbs: [{ name: () => t('site.name'), path: '/' }, { name: () => t('directory.label'), path: '/armas' }],
 })
 </script>
 
 <template>
   <main class="shell catalog-page">
-    <nav class="breadcrumbs" aria-label="Ruta de navegación">
-      <NuxtLink to="/">Arsenal de Helldivers 2</NuxtLink>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">Todas las armas</span>
-    </nav>
-    <h1>Todas las armas de Helldivers 2</h1>
-    <p>Consulta las {{ weapons.length }} fichas del catálogo. Para filtrar las armas o verlas lado a lado, vuelve al <NuxtLink to="/#catalogo">comparador de armas</NuxtLink>.</p>
+    <div class="localized-navigation">
+      <nav class="breadcrumbs" :aria-label="t('site.breadcrumbs')">
+        <NuxtLink :to="localePath('/')">{{ t('site.name') }}</NuxtLink>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ t('directory.label') }}</span>
+      </nav>
+      <LanguageSwitcher />
+    </div>
+    <h1>{{ t('directory.title') }}</h1>
+    <i18n-t keypath="directory.intro" tag="p">
+      <template #count>{{ number(weapons.length) }}</template>
+      <template #compare><NuxtLink :to="`${localePath('/')}#catalogo`">{{ t('directory.compare') }}</NuxtLink></template>
+    </i18n-t>
     <div class="weapon-directory">
       <section v-for="group in groups" :key="group.id" :aria-labelledby="`group-${group.id}`">
-        <h2 :id="`group-${group.id}`">{{ group.label }} <small>{{ group.weapons.length }}</small></h2>
+        <h2 :id="`group-${group.id}`">{{ categoryLabel(group.id) }} <small>{{ number(group.weapons.length) }}</small></h2>
         <ul>
           <li v-for="weapon in group.weapons" :key="weapon.id">
-            <NuxtLink :to="weaponPath(weapon.id)" no-prefetch>{{ weapon.name }}</NuxtLink>
+            <NuxtLink :to="localePath(weaponPath(weapon.id))" no-prefetch>{{ weapon.name }}</NuxtLink>
           </li>
         </ul>
       </section>

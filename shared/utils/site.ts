@@ -1,5 +1,3 @@
-export const siteName = 'Arsenal de Helldivers 2'
-
 export function getSiteRoot(siteUrl: string, baseURL: string) {
   try {
     const url = new URL(siteUrl)
