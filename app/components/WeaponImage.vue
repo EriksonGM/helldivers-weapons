@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import type { Weapon } from '~/data/arsenal'
 
-defineProps<{ weapon: Pick<Weapon, 'id'>; thumbnail?: boolean }>()
+defineProps<{
+  weapon: Pick<Weapon, 'id'>
+  thumbnail?: boolean
+  loading?: 'lazy' | 'eager'
+}>()
 
 const baseURL = useRuntimeConfig().app.baseURL
 </script>
@@ -11,10 +15,10 @@ const baseURL = useRuntimeConfig().app.baseURL
     class="weapon-image"
     :class="{ 'weapon-thumbnail': thumbnail }"
     :src="`${baseURL}armas/${weapon.id}.webp`"
-    :width="thumbnail ? 64 : 512"
-    :height="thumbnail ? 36 : 288"
+    width="512"
+    height="288"
     alt=""
-    loading="lazy"
+    :loading="loading ?? 'lazy'"
     decoding="async"
   >
 </template>

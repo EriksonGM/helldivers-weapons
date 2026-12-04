@@ -13,14 +13,19 @@ dialog{width:min(720px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px 
   font-variant-numeric: tabular-nums;
 }
 
+.table-scroll {
+  --weapon-thumbnail-width: 88px;
+  --weapon-thumbnail-gap: 8px;
+}
+
 .weapon-cell {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--weapon-thumbnail-gap);
 }
 
 .weapon-cell + .mod-tag {
-  padding-inline-start: 72px;
+  padding-inline-start: calc(var(--weapon-thumbnail-width) + var(--weapon-thumbnail-gap));
 }
 
 .weapon-image {
@@ -28,15 +33,16 @@ dialog{width:min(720px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px 
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
+  padding: 10px;
   object-fit: contain;
-  background: #202720;
+  background: radial-gradient(ellipse at center, #434b40, #282f28);
   border: 1px solid var(--border);
   border-radius: 4px;
 }
 
 .weapon-thumbnail {
-  width: 64px;
-  height: 36px;
+  width: var(--weapon-thumbnail-width);
+  padding: 4px;
   flex: none;
 }
 

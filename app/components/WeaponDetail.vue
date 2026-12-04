@@ -44,7 +44,7 @@ watch(() => props.weapon, (weapon) => {
       </div>
       <h2 id="weapon-title">{{ weapon.name }}</h2>
       <p>{{ [weapon.source, weapon.sourceDetail, weapon.cost ? price(weapon.cost) : ''].filter(Boolean).join(' · ') }}</p>
-      <WeaponImage :weapon="weapon" />
+      <WeaponImage :weapon="weapon" loading="eager" />
       <dl class="specs">
         <div v-for="[label, value] in stats" :key="label">
           <dt>{{ label }}</dt>
